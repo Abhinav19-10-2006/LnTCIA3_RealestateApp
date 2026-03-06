@@ -1,0 +1,124 @@
+<div class="list-container">
+  <!-- Filter Header -->
+  <header class="filter-header mat-elevation-z2">
+    <div class="filter-title">
+      <mat-icon>search</mat-icon>
+      <span>Find Your Property</span>
+    </div>
+    <div class="search-box">
+      <mat-form-field appearance="outline">
+        <mat-label>Search by title or location</mat-label>
+        <input matInput [(ngModel)]="searchText" (ngModelChange)="onFilterChange()" placeholder="e.g. Mumbai, Villa...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Property Type</mat-label>
+        <mat-select [(ngModel)]="selectedType" (ngModelChange)="onFilterChange()">
+          <mat-option value="All">All Types</mat-option>
+          <mat-option value="Residential">Residential</mat-option>
+          <mat-option value="Commercial">Commercial</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max Price ($)</mat-label>
+        <input matInput type="number" [(ngModel)]="maxPrice" (ngModelChange)="onFilterChange()"
+          placeholder="e.g. 1000000">
+        <mat-icon matSuffix>payments</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-count">
+      <mat-chip-set>
+        <mat-chip>
+          <mat-icon matChipAvatar>home</mat-icon>
+          {{ getFilteredProperties().length }} Properties
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </header>
+
+  <!-- Property Grid -->
+  <main class="property-grid" *ngIf="pagedProperties.length > 0">
+    <div *ngFor="let property of pagedProperties" class="property-item">
+      <mat-card class="property-card" [appHighlightNew]="property.listingDate"
+        [appFeaturedProperty]="property.isFeatured">
+        <div class="card-img-wrapper">
+          <img mat-card-image [src]="property.imageUrl" [alt]="property.title" class="property-image">
+          <button mat-icon-button class="fav-btn" [class.active]="isFavorite(property.id!)"
+            (click)="toggleFavorite(property.id!, $event)"
+            [matTooltip]="isFavorite(property.id!) ? 'Remove from Favorites' : 'Add to Favorites'">
+            <mat-icon>{{ isFavorite(property.id!) ? 'favorite' : 'favorite_border' }}</mat-icon>
+          </button>
+        </div>
+
+        <mat-card-content>
+          <div class="property-meta">
+            <span class="property-type-tag" [class.commercial]="property.propertyType === 'Commercial'">
+              {{ property.propertyType }}
+            </span>
+            <span class="status-tag" [ngClass]="property.status?.toLowerCase()">
+              {{ property.status || 'Available' }}
+            </span>
+          </div>
+          <h3 class="property-title">{{ property.title }}</h3>
+          <p class="property-location">
+            <mat-icon>place</mat-icon>
+            {{ property.location }}
+          </p>
+          <div class="property-stats">
+            <span class="stat" *ngIf="property.bedrooms > 0">
+              <mat-icon>hotel</mat-icon> {{ property.bedrooms }} Beds
+            </span>
+            <span class="stat" *ngIf="property.bedrooms === 0">
+              <mat-icon>business</mat-icon> Commercial
+            </span>
+            <span class="stat">
+              <mat-icon>calendar_today</mat-icon> {{ property.listingDate | date:'MMM y' }}
+            </span>
+          </div>
+          <div class="property-price">{{ property.price | currency:'USD':'symbol':'1.0-0' }}</div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-flat-button color="primary" [routerLink]="['/property', property.id]">
+            <mat-icon>visibility</mat-icon> View Details
+          </button>
+          <div class="card-icon-actions">
+            <button mat-icon-button color="accent" [routerLink]="['/edit-property', property.id]" matTooltip="Edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="openDeleteDialog(property)" matTooltip="Delete">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </main>
+
+  <!-- Empty State -->
+  <div *ngIf="pagedProperties.length === 0 && properties.length > 0" class="empty-state">
+    <mat-icon>search_off</mat-icon>
+    <h3>No properties match your filters</h3>
+    <p>Try adjusting your search or clear all filters.</p>
+    <button mat-raised-button color="primary" (click)="clearFilters()">
+      <mat-icon>clear_all</mat-icon> Clear Filters
+    </button>
+  </div>
+
+  <div *ngIf="properties.length === 0" class="empty-state">
+    <mat-icon>inventory_2</mat-icon>
+    <h3>No properties found</h3>
+    <p>Make sure the JSON server is running.</p>
+  </div>
+
+  <!-- Paginator -->
+  <mat-paginator *ngIf="properties.length > 0" [length]="getFilteredProperties().length" [pageSize]="pageSize"
+    [pageIndex]="pageIndex" [pageSizeOptions]="[4, 8, 12, 20]" (page)="onPageChange($event)" showFirstLastButtons
+    class="paginator" aria-label="Select page of properties">
+  </mat-paginator>
+</div>

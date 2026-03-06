@@ -1,0 +1,112 @@
+<div class="detail-container" *ngIf="property">
+    <div class="detail-grid">
+        <!-- Left Column: Image and Tabs -->
+        <div class="main-content">
+            <mat-card class="image-card">
+                <img mat-card-image [src]="property.imageUrl" [alt]="property.title" class="hero-image">
+            </mat-card>
+
+            <mat-card class="tabs-card">
+                <mat-tab-group animationDuration="0ms">
+                    <mat-tab label="OVERVIEW">
+                        <div class="tab-content">
+                            <h3>About this Property</h3>
+                            <p>{{property.description}}</p>
+
+                            <mat-divider></mat-divider>
+
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <mat-icon>home</mat-icon>
+                                    <span>{{property.propertyType}}</span>
+                                </div>
+                                <div class="feature-item">
+                                    <mat-icon>place</mat-icon>
+                                    <span>{{property.location}}</span>
+                                </div>
+                                <div class="feature-item" *ngIf="property.bedrooms">
+                                    <mat-icon>hotel</mat-icon>
+                                    <span>{{property.bedrooms}} Bedrooms</span>
+                                </div>
+                                <div class="feature-item">
+                                    <mat-icon>calendar_today</mat-icon>
+                                    <span>Listed on {{property.listingDate | date}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-tab>
+
+                    <mat-tab label="REVIEWS">
+                        <div class="tab-content">
+                            <div class="empty-reviews">
+                                <mat-icon>rate_review</mat-icon>
+                                <p>No reviews yet for this property.</p>
+                                <button mat-stroked-button color="primary">Write a Review</button>
+                            </div>
+                        </div>
+                    </mat-tab>
+
+                    <mat-tab label="MAP">
+                        <div class="tab-content">
+                            <div class="map-placeholder">
+                                <mat-icon>map</mat-icon>
+                                <p>Interactive Map Integration coming soon.</p>
+                                <p class="location-text">Location: {{property.location}}</p>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </mat-card>
+        </div>
+
+        <!-- Right Column: Pricing and Agent -->
+        <div class="sidebar">
+            <mat-card class="price-card">
+                <mat-card-content>
+                    <div class="price-header">
+                        <span class="label">Price</span>
+                        <h1 class="price">{{property.price | currency:'USD':'symbol':'1.0-0'}}</h1>
+                    </div>
+                    <button mat-raised-button color="primary" class="full-width-btn">CONTACT AGENT</button>
+                    <button mat-stroked-button color="accent" class="full-width-btn">SCHEDULE TOUR</button>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-expansion-panel expanded="true" class="info-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <mat-icon>person</mat-icon>
+                        Agent Information
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="agent-info">
+                    <p><strong>Name:</strong> {{property.agentName}}</p>
+                    <p><strong>Email:</strong> {{property.contactEmail}}</p>
+                    <button mat-button color="primary" class="small-btn">View Agent Profile</button>
+                </div>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel class="info-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <mat-icon>list</mat-icon>
+                        Specifications
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="specs-info">
+                    <p><strong>Property ID:</strong> {{property.id}}</p>
+                    <p><strong>Category:</strong> {{property.propertyType}}</p>
+                    <p><strong>Bedrooms:</strong> {{property.bedrooms}}</p>
+                    <p><strong>Status:</strong> {{property.status || 'Available'}}</p>
+                </div>
+            </mat-expansion-panel>
+
+            <div class="back-link">
+                <button mat-button routerLink="/properties">
+                    <mat-icon>arrow_back</mat-icon>
+                    Back to Listings
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

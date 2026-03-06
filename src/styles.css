@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global aesthetic background */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #eef2f7 50%,
+    #e5ecf6 100%
+  );
+  color: #1f2937;
+}
+
+/* Smooth rendering */
+* {
+  box-sizing: border-box;
+}

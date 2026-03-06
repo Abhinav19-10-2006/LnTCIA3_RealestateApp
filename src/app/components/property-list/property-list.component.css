@@ -1,0 +1,296 @@
+.list-container {
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  min-height: calc(100vh - 64px);
+}
+
+/* --- Filter Header --- */
+.filter-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  background: white;
+  margin-bottom: 32px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.filter-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3f51b5;
+  white-space: nowrap;
+
+  mat-icon {
+    color: #3f51b5;
+  }
+}
+
+.search-box {
+  flex: 2;
+  min-width: 240px;
+}
+
+.filters {
+  flex: 3;
+  display: flex;
+  gap: 12px;
+  min-width: 280px;
+}
+
+.filters mat-form-field,
+.search-box mat-form-field {
+  width: 100%;
+  margin-bottom: -1.25em;
+}
+
+.filter-count {
+  margin-left: auto;
+}
+
+/* --- Property Grid --- */
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+/* --- Property Card --- */
+.property-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px !important;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(63, 81, 181, 0.15) !important;
+}
+
+/* --- Card Image with Overlay Fav Button --- */
+.card-img-wrapper {
+  position: relative;
+}
+
+.property-image {
+  height: 210px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  margin: 0 !important;
+}
+
+.fav-btn {
+  position: absolute !important;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s;
+}
+
+.fav-btn:hover {
+  transform: scale(1.15);
+}
+
+.fav-btn mat-icon {
+  color: #bdbdbd;
+  transition: color 0.2s;
+}
+
+.fav-btn.active mat-icon {
+  color: #e91e63 !important;
+}
+
+/* --- Card Content --- */
+mat-card-content {
+  padding: 16px 16px 8px !important;
+  flex: 1;
+}
+
+.property-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.property-type-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.property-type-tag.commercial {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-tag.available {
+  background: #f1f8e9;
+  color: #558b2f;
+}
+
+.status-tag.sold {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.status-tag.reserved {
+  background: #fff8e1;
+  color: #e65100;
+}
+
+.property-title {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.property-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #757575;
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #ef5350;
+  }
+}
+
+.property-stats {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: #9e9e9e;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.property-price {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #3f51b5;
+  letter-spacing: -0.5px;
+}
+
+/* --- Card Actions --- */
+mat-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 12px !important;
+}
+
+.card-icon-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* --- Empty State --- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: #9e9e9e;
+  text-align: center;
+
+  mat-icon {
+    font-size: 72px;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+    color: #bdbdbd;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 24px;
+  }
+}
+
+/* --- Paginator --- */
+.paginator {
+  margin-top: 16px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #e0e0e0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .filter-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filter-title,
+  .filter-count {
+    display: none;
+  }
+
+  .property-grid {
+    grid-template-columns: 1fr;
+  }
+}

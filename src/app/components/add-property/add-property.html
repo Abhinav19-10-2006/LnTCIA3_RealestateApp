@@ -1,0 +1,128 @@
+<div class="form-container">
+    <mat-card class="property-card">
+        <mat-card-header>
+            <mat-card-title>{{ isEditMode ? 'Edit' : 'Add New' }} Property</mat-card-title>
+            <mat-card-subtitle>Admin Portal: Manage listing details and status</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+                <div class="form-grid">
+                    <!-- Basic Info -->
+                    <mat-form-field appearance="outline">
+                        <mat-label>Property Title</mat-label>
+                        <input matInput formControlName="title" placeholder="e.g. Modern Luxury Villa">
+                        <mat-error *ngIf="f['title'].errors?.['required']">Title is required</mat-error>
+                        <mat-error *ngIf="f['title'].errors?.['minlength']">Minimum 5 characters required</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Price ($)</mat-label>
+                        <input matInput type="number" formControlName="price" placeholder="e.g. 500000">
+                        <mat-error *ngIf="f['price'].errors?.['required']">Price is required</mat-error>
+                        <mat-error *ngIf="f['price'].errors?.['min']">Price cannot be negative</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Property Type</mat-label>
+                        <mat-select formControlName="propertyType">
+                            <mat-option value="Residential">Residential</mat-option>
+                            <mat-option value="Commercial">Commercial</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Bedrooms</mat-label>
+                        <input matInput type="number" formControlName="bedrooms" placeholder="e.g. 3">
+                        <mat-icon matSuffix>hotel</mat-icon>
+                        <mat-hint>0 for commercial properties</mat-hint>
+                        <mat-error *ngIf="f['bedrooms'].errors?.['required']">Bedrooms is required</mat-error>
+                        <mat-error *ngIf="f['bedrooms'].errors?.['min']">Cannot be negative</mat-error>
+                        <mat-error *ngIf="f['bedrooms'].errors?.['max']">Max 20 bedrooms</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Location</mat-label>
+                        <input matInput formControlName="location" placeholder="e.g. Beverly Hills, CA">
+                        <mat-icon matSuffix>place</mat-icon>
+                        <mat-error *ngIf="f['location'].errors?.['required']">Location is required</mat-error>
+                    </mat-form-field>
+
+                    <!-- Admin Status & Featured -->
+                    <mat-form-field appearance="outline">
+                        <mat-label>Listing Status</mat-label>
+                        <mat-select formControlName="status">
+                            <mat-option value="Available">Available</mat-option>
+                            <mat-option value="Sold">Sold</mat-option>
+                            <mat-option value="Reserved">Reserved</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <div class="checkbox-container">
+                        <mat-checkbox formControlName="isFeatured" color="primary">
+                            Mark as Featured Listing
+                        </mat-checkbox>
+                    </div>
+
+                    <!-- Agent Info -->
+                    <mat-form-field appearance="outline">
+                        <mat-label>Agent Name</mat-label>
+                        <input matInput formControlName="agentName">
+                        <mat-error *ngIf="f['agentName'].errors?.['required']">Agent name is required</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Contact Email</mat-label>
+                        <input matInput type="email" formControlName="contactEmail">
+                        <mat-error *ngIf="f['contactEmail'].errors?.['required']">Email is required</mat-error>
+                        <mat-error *ngIf="f['contactEmail'].errors?.['email']">Invalid email format</mat-error>
+                    </mat-form-field>
+
+                    <!-- Image URL & Preview -->
+                    <div class="image-section full-width">
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Image URL</mat-label>
+                            <input matInput formControlName="imageUrl" placeholder="https://example.com/image.jpg">
+                            <mat-error *ngIf="f['imageUrl'].errors?.['required']">Image URL is required</mat-error>
+                        </mat-form-field>
+
+                        <div class="image-preview" *ngIf="f['imageUrl'].value">
+                            <p class="preview-label">Live Preview:</p>
+                            <img [src]="f['imageUrl'].value" alt="Property Preview" class="preview-img"
+                                (error)="previewError = true" (load)="previewError = false">
+                            <div class="error-msg" *ngIf="previewError">
+                                <mat-icon color="warn">error</mat-icon>
+                                <span>Invalid image URL or image cannot be loaded.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Property Description (Public)</mat-label>
+                        <textarea matInput formControlName="description" rows="4"
+                            placeholder="Describe the property in detail..."></textarea>
+                        <mat-hint align="end">{{f['description'].value?.length || 0}} / 20 min</mat-hint>
+                        <mat-error *ngIf="f['description'].errors?.['required']">Description is required</mat-error>
+                        <mat-error *ngIf="f['description'].errors?.['minlength']">Description must be at least 20
+                            characters</mat-error>
+                    </mat-form-field>
+
+                    <!-- Admin Notes -->
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Internal Admin Notes (Private)</mat-label>
+                        <textarea matInput formControlName="internalNotes" rows="3"
+                            placeholder="Private notes about the property, owner, or deal..."></textarea>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-actions">
+                    <button mat-button type="button" routerLink="/dashboard">Cancel</button>
+                    <button mat-raised-button color="primary" type="submit" [disabled]="propertyForm.invalid">
+                        {{ isEditMode ? 'Update' : 'Add' }} Property
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

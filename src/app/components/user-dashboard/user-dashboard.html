@@ -1,0 +1,212 @@
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-text">
+            <h1>Admin Command Center</h1>
+            <p>Portfolio overview for {{ user?.name || 'Administrator' }}</p>
+        </div>
+        <div class="header-actions">
+            <button mat-raised-button color="primary" routerLink="/add-property">
+                <mat-icon>add</mat-icon>
+                NEW LISTING
+            </button>
+        </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div class="stats-grid">
+        <mat-card class="stat-card total">
+            <mat-icon>home</mat-icon>
+            <div class="stat-content">
+                <span class="label">Total Listings</span>
+                <span class="value">{{ totalProperties }}</span>
+            </div>
+        </mat-card>
+
+        <mat-card class="stat-card value">
+            <mat-icon>payments</mat-icon>
+            <div class="stat-content">
+                <span class="label">Portfolio Value</span>
+                <span class="value">{{ portfolioValue | currency:'USD':'symbol':'1.0-0' }}</span>
+            </div>
+        </mat-card>
+
+        <mat-card class="stat-card featured">
+            <mat-icon>star</mat-icon>
+            <div class="stat-content">
+                <span class="label">Featured Properties</span>
+                <span class="value">{{ featuredCount }}</span>
+            </div>
+        </mat-card>
+    </div>
+
+    <div class="dashboard-content">
+        <!-- User Profile Summary (Sidebar) -->
+        <div class="sidebar">
+            <mat-card class="profile-card mat-elevation-z2">
+                <mat-card-header>
+                    <div mat-card-avatar class="user-avatar">
+                        <mat-icon>admin_panel_settings</mat-icon>
+                    </div>
+                    <mat-card-title>Admin Profile</mat-card-title>
+                    <mat-card-subtitle>{{ user?.email }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-divider></mat-divider>
+                <mat-card-content class="profile-details">
+                    <p><strong>Name:</strong> {{ user?.name || 'Administrator' }}</p>
+                    <p><strong>Role:</strong> Administrator</p>
+                    <p><strong>Favorites:</strong> {{ favoriteProperties.length }}</p>
+                    <p><strong>Last Login:</strong> Today</p>
+                </mat-card-content>
+                <mat-card-actions>
+                    <button mat-button color="warn" routerLink="/login">LOGOUT</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+
+        <!-- Main Content with Tabs -->
+        <mat-card class="listings-card mat-elevation-z2">
+            <mat-tab-group animationDuration="200ms">
+                <!-- TAB 1: All Properties -->
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                        <mat-icon style="margin-right:6px">home</mat-icon>
+                        Manage Listings ({{ properties.length }})
+                    </ng-template>
+
+                    <mat-card-content>
+                        <table mat-table [dataSource]="properties" class="full-width-table">
+                            <!-- Title Column -->
+                            <ng-container matColumnDef="title">
+                                <th mat-header-cell *matHeaderCellDef> Property </th>
+                                <td mat-cell *matCellDef="let property">
+                                    <div class="property-cell">
+                                        <span class="title">{{property.title}}</span>
+                                        <span class="id">ID: {{property.id}}</span>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <!-- Price Column -->
+                            <ng-container matColumnDef="price">
+                                <th mat-header-cell *matHeaderCellDef> Price </th>
+                                <td mat-cell *matCellDef="let property"> {{property.price |
+                                    currency:'USD':'symbol':'1.0-0'}} </td>
+                            </ng-container>
+
+                            <!-- Location Column -->
+                            <ng-container matColumnDef="location">
+                                <th mat-header-cell *matHeaderCellDef> Location </th>
+                                <td mat-cell *matCellDef="let property"> {{property.location}} </td>
+                            </ng-container>
+
+                            <!-- Type Column -->
+                            <ng-container matColumnDef="type">
+                                <th mat-header-cell *matHeaderCellDef> Type </th>
+                                <td mat-cell *matCellDef="let property">
+                                    <span class="type-badge"
+                                        [class.commercial]="property.propertyType === 'Commercial'">
+                                        {{property.propertyType}}
+                                    </span>
+                                </td>
+                            </ng-container>
+
+                            <!-- Status Column -->
+                            <ng-container matColumnDef="status">
+                                <th mat-header-cell *matHeaderCellDef> Status </th>
+                                <td mat-cell *matCellDef="let property">
+                                    <span class="status-badge"
+                                        [ngClass]="property.status?.toLowerCase() || 'available'">
+                                        {{ property.status || 'Available' }}
+                                    </span>
+                                </td>
+                            </ng-container>
+
+                            <!-- Actions Column -->
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef> Quick Actions </th>
+                                <td mat-cell *matCellDef="let property">
+                                    <button mat-icon-button color="primary" [routerLink]="['/property', property.id]"
+                                        matTooltip="View Details">
+                                        <mat-icon>visibility</mat-icon>
+                                    </button>
+                                    <button mat-icon-button color="accent"
+                                        [routerLink]="['/edit-property', property.id]" matTooltip="Edit Details">
+                                        <mat-icon>edit</mat-icon>
+                                    </button>
+
+                                    <button mat-icon-button color="accent" *ngIf="property.status !== 'Sold'"
+                                        (click)="updatePropertyStatus(property, 'Sold')" matTooltip="Mark as Sold">
+                                        <mat-icon>check_circle</mat-icon>
+                                    </button>
+
+                                    <button mat-icon-button color="primary" *ngIf="property.status === 'Sold'"
+                                        (click)="updatePropertyStatus(property, 'Available')"
+                                        matTooltip="Re-list Property">
+                                        <mat-icon>refresh</mat-icon>
+                                    </button>
+
+                                    <button mat-icon-button color="warn" (click)="openDeleteDialog(property)"
+                                        matTooltip="Delete Listing">
+                                        <mat-icon>delete_outline</mat-icon>
+                                    </button>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        </table>
+
+                        <div *ngIf="properties.length === 0" class="no-data">
+                            <mat-icon>inventory_2</mat-icon>
+                            <p>No active property listings found in the portfolio.</p>
+                            <button mat-raised-button color="primary" routerLink="/add-property">Add Your First
+                                Listing</button>
+                        </div>
+                    </mat-card-content>
+                </mat-tab>
+
+                <!-- TAB 2: My Favorites -->
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                        <mat-icon style="margin-right:6px;color:#e91e63">favorite</mat-icon>
+                        My Favorites ({{ favoriteProperties.length }})
+                    </ng-template>
+
+                    <div class="favorites-header">
+                        <mat-icon>favorite</mat-icon>
+                        <span>Saved Properties</span>
+                    </div>
+
+                    <div class="favorites-grid" *ngIf="favoriteProperties.length > 0">
+                        <mat-card *ngFor="let p of favoriteProperties" class="fav-card">
+                            <img mat-card-image [src]="p.imageUrl" [alt]="p.title">
+                            <mat-card-content>
+                                <h4>{{ p.title }}</h4>
+                                <div class="fav-location">
+                                    <mat-icon>place</mat-icon>
+                                    {{ p.location }}
+                                </div>
+                                <div class="fav-price">{{ p.price | currency:'USD':'symbol':'1.0-0' }}</div>
+                            </mat-card-content>
+                            <mat-card-actions>
+                                <button mat-button color="primary" [routerLink]="['/property', p.id]">
+                                    <mat-icon>visibility</mat-icon> View
+                                </button>
+                                <button mat-icon-button color="warn" (click)="removeFavorite(p.id!)"
+                                    matTooltip="Remove from Favorites">
+                                    <mat-icon>favorite</mat-icon>
+                                </button>
+                            </mat-card-actions>
+                        </mat-card>
+                    </div>
+
+                    <div *ngIf="favoriteProperties.length === 0" class="no-data">
+                        <mat-icon>favorite_border</mat-icon>
+                        <p>No saved favorites yet. Browse properties and click the ♡ icon to save them here.</p>
+                        <button mat-raised-button color="primary" routerLink="/properties">Browse Properties</button>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </mat-card>
+    </div>
+</div>
